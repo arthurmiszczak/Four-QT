@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>560</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Pilotage du four</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="layoutPrincipal" stretch="0,0,0,1">
+    <item>
+     <layout class="QVBoxLayout" name="layoutCommandes">
+      <item>
+       <widget class="QGroupBox" name="grpChauffe">
+        <property name="title">
+         <string>Chauffe manuelle</string>
+        </property>
+        <layout class="QGridLayout" name="layoutChauffe">
+         <item row="0" column="0">
+          <widget class="QLabel" name="lblTitrePuissance">
+           <property name="text">
+            <string>Puissance :</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QSlider" name="sliderPuissance">
+           <property name="maximum">
+            <number>100</number>
+           </property>
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="2">
+          <widget class="QSpinBox" name="spinPuissance">
+           <property name="suffix">
+            <string> %</string>
+           </property>
+           <property name="maximum">
+            <number>100</number>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0" colspan="3">
+          <widget class="QPushButton" name="btnChauffer">
+           <property name="text">
+            <string>Chauffer</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="grpMesure">
+        <property name="title">
+         <string>Mesure</string>
+        </property>
+        <layout class="QVBoxLayout" name="layoutMesure">
+         <item>
+          <widget class="QPushButton" name="btnLire">
+           <property name="text">
+            <string>Lire la température</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="grpRegulation">
+        <property name="title">
+         <string>Régulation (tout-ou-rien, période 3 s)</string>
+        </property>
+        <layout class="QGridLayout" name="layoutRegulation">
+         <item row="0" column="0">
+          <widget class="QLabel" name="lblTitreConsigne">
+           <property name="text">
+            <string>Consigne :</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QDoubleSpinBox" name="spinConsigne">
+           <property name="suffix">
+            <string> °C</string>
+           </property>
+           <property name="decimals">
+            <number>1</number>
+           </property>
+           <property name="singleStep">
+            <double>0.500000000000000</double>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0" colspan="2">
+          <widget class="QPushButton" name="btnRegulation">
+           <property name="text">
+            <string>Démarrer la régulation</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0" colspan="2">
+          <widget class="QLabel" name="lblEtatRegul">
+           <property name="text">
+            <string>Régulation arrêtée</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="grpCourbe">
+        <property name="title">
+         <string>Courbe T = f(t)</string>
+        </property>
+        <layout class="QHBoxLayout" name="layoutCourbe">
+         <item>
+          <widget class="QPushButton" name="btnAcquisition">
+           <property name="text">
+            <string>Enregistrer</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnEffacer">
+           <property name="text">
+            <string>Effacer</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnExporter">
+           <property name="text">
+            <string>Exporter CSV</string>
+           </property>
+           <property name="toolTip">
+            <string>Exporte les mesures pour Excel (une ligne par minute par défaut)</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblPuissance">
+        <property name="text">
+         <string>Puissance appliquée : 0 %</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="espaceBas">
+        <property name="orientation">
+         <enum>Qt::Orientation::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>40</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QPushButton" name="btnArreter">
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>48</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton { background-color: #c62828; color: white; font-weight: bold; }</string>
+      </property>
+      <property name="text">
+       <string>ARRÊT CHAUFFE</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="lblTemperature">
+      <property name="font">
+       <font>
+        <pointsize>26</pointsize>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>-- °C</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="zoneCourbe" native="true">
+      <property name="minimumSize">
+       <size>
+        <width>320</width>
+        <height>240</height>
+       </size>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
